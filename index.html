@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Instalador: Automação LinkedIn</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background-color: #f3f2ef;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #0a66c2;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .bookmark-btn {
+            display: inline-block;
+            background-color: #0a66c2;
+            /* Azul LinkedIn */
+            color: white;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.4em;
+            cursor: grab;
+            border: 4px solid #004182;
+            box-shadow: 0 6px 0 #004182, 0 10px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.1s;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-user-drag: element;
+        }
+
+        .bookmark-btn:active {
+            box-shadow: 0 2px 0 #004182, 0 4px 4px rgba(0, 0, 0, 0.2);
+            transform: translateY(4px);
+            cursor: grabbing;
+        }
+
+        .bookmark-btn:hover {
+            background-color: #004182;
+        }
+
+        .steps {
+            text-align: left;
+            margin: 30px 0;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #efefef;
+            border-radius: 8px;
+        }
+
+        .steps li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .steps strong {
+            color: #333;
+        }
+
+        .code-area {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            text-align: left;
+        }
+
+        .code-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        pre {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: #333;
+            border-radius: 4px;
+            max-height: 400px;
+            /* Scroll se muito longo */
+        }
+
+        /* Syntax Highlight simples */
+        .cmt {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .kwd {
+            color: #0000ff;
+            font-weight: bold;
+        }
+
+        .str {
+            color: #a31515;
+        }
+
+        .num {
+            color: #098658;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Conector Automático LinkedIn</h1>
+        <p class="subtitle">Automatiza conexões e expande sua rede profissional de forma eficiente.</p>
+
+        <div
+            style="background: repeating-linear-gradient(45deg,#fafafa,#fafafa 10px,#f0f0f0 10px,#f0f0f0 20px); border: 2px dashed #ccc; padding: 30px; border-radius: 12px; margin: 20px 0;">
+            <p style="margin-bottom: 20px; font-weight: bold; color: #555;">👇 Arraste para a Barra de Favoritos 👇</p>
+
+            <a id="bookmarkletLink" class="bookmark-btn" href="#"
+                onclick="alert('Não clique! Arraste este botão para sua barra de favoritos.'); return false;"
+                title="Arraste-me!">
+                🚀 Conectar Auto
+            </a>
+        </div>
+
+        <div class="steps">
+            <h3>Como usar:</h3>
+            <ol>
+                <li>
+                    <strong>Acesse a Busca:</strong> Vá para a página de pesquisa de "Pessoas" no LinkedIn (ex: procure
+                    "Power Platform").
+                </li>
+                <li>
+                    <strong>Clique no Favorito:</strong> Na barra de favoritos, clique no botão que você acabou de
+                    instalar.
+                </li>
+                <li>
+                    <strong>Aguarde:</strong> O script irá percorrer as páginas conectando automaticamente. Mantenha a
+                    aba aberta.
+                </li>
+            </ol>
+        </div>
+
+        <div class="code-area">
+            <div class="code-header">📜 Código-Fonte (Para Validação Técnica)</div>
+            <pre><code id="sourceCodeDisplay">
+<span class="cmt">// --- SCRIPT DE AUTOMAÇÃO 1.0 (Validado v12) ---</span>
+
+<span class="kwd">async function</span> runAutomation() {
+    <span class="kwd">const</span> MAX_TOTAL = <span class="num">150</span>;        <span class="cmt">// Limite total de conexões</span>
+    <span class="kwd">const</span> DELAY_CONN = <span class="num">2500</span>;      <span class="cmt">// Pausa entre conexões (ms)</span>
+    <span class="kwd">const</span> DELAY_PAGE = <span class="num">4500</span>;      <span class="cmt">// Pausa longa ao tentar mudar de página</span>
+    <span class="kwd">const</span> MAX_EMPTY_PAGES = <span class="num">100</span>;  <span class="cmt">// Tolerância de páginas vazias consecutivas</span>
+    
+    <span class="cmt">// --- INTERFACE VISUAL ---</span>
+    <span class="kwd">const</span> ui = document.createElement(<span class="str">'div'</span>);
+    ui.style.cssText = <span class="str">"position:fixed;top:10px;right:10px;z-index:999999;background:#0a66c2;color:white;padding:12px 20px;border-radius:24px;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-family:system-ui,sans-serif;font-weight:bold;font-size:14px;cursor:pointer;"</span>;
+    ui.innerText = <span class="str">"🤖 Iniciando Automação..."</span>;
+    document.body.appendChild(ui);
+    
+    <span class="kwd">const</span> log = (msg, color) => {
+        ui.style.backgroundColor = color || ui.style.backgroundColor;
+        ui.innerText = msg;
+        console.log(<span class="str">"[Auto]"</span>, msg);
+    };
+
+    <span class="kwd">const</span> sleep = ms => <span class="kwd">new</span> Promise(r => setTimeout(r, ms));
+    
+    <span class="cmt">// Funções de Destaque</span>
+    <span class="kwd">const</span> highlight = (el, color=<span class="str">"red"</span>) => { el.style.border=<span class="str">"3px solid "</span>+color; el.style.boxShadow=<span class="str">"0 0 10px "</span>+color; };
+    <span class="kwd">const</span> unhighlight = (el) => { el.style.border=<span class="str">"none"</span>; el.style.boxShadow=<span class="str">"none"</span>; };
+
+    <span class="kwd">if</span>(!window.location.host.includes(<span class="str">"linkedin.com"</span>)) { 
+        alert(<span class="str">"Execute este script apenas no LinkedIn!"</span>); 
+        ui.remove(); <span class="kwd">return</span>; 
+    }
+
+    <span class="kwd">try</span> {
+        log(<span class="str">"🚀 Rodando..."</span>, <span class="str">"#0a66c2"</span>);
+        <span class="kwd">await</span> sleep(<span class="num">1000</span>);
+        <span class="kwd">let</span> sent = <span class="num">0</span>; <span class="kwd">let</span> emptyPages = <span class="num">0</span>; <span class="kwd">let</span> running = <span class="kwd">true</span>;
+        
+        ui.onclick = () => { running = <span class="kwd">false</span>; log(<span class="str">"🛑 Parando..."</span>, <span class="str">"#d11124"</span>); };
+        ui.title = <span class="str">"Clique para PARAR"</span>;
+
+        <span class="kwd">while</span>(running && sent < MAX_TOTAL) {
+            <span class="kwd">if</span>(emptyPages >= MAX_EMPTY_PAGES) { alert(<span class="str">"Parando: Muitas páginas sem resultados."</span>); <span class="kwd">break</span>; }
+
+            <span class="cmt">// --- SCROLL OBRIGATÓRIO (Carrega Rodapé) ---</span>
+            window.scrollTo({ top: document.body.scrollHeight, behavior: <span class="str">'smooth'</span> });
+            <span class="kwd">await</span> sleep(<span class="num">2000</span>);
+            
+            <span class="cmt">// --- IDENTIFICAR PERFIS 'CONECTAR' ---</span>
+            <span class="kwd">const</span> btns = Array.from(document.querySelectorAll(<span class="str">'button'</span>)).filter(b => {
+                <span class="kwd">const</span> t = (b.innerText || b.getAttribute(<span class="str">'aria-label'</span>) || <span class="str">""</span>).toLowerCase();
+                <span class="kwd">return</span> (t.includes(<span class="str">'conectar'</span>) || t.includes(<span class="str">'connect'</span>)) && 
+                       !b.disabled && 
+                       !t.includes(<span class="str">'seguindo'</span>) && !t.includes(<span class="str">'message'</span>);
+            });
+
+            log(<span class="str">`📄 Página atual: ${btns.length} conexões`</span>, <span class="str">"#e7a33e"</span>);
+            
+            <span class="kwd">if</span>(btns.length > <span class="num">0</span>) {
+                emptyPages = <span class="num">0</span>; 
+                <span class="kwd">for</span>(<span class="kwd">const</span> btn <span class="kwd">of</span> btns) {
+                    <span class="kwd">if</span>(!running || sent >= MAX_TOTAL) <span class="kwd">break</span>;
+                    <span class="kwd">try</span> {
+                        <span class="kwd">const</span> card = btn.closest(<span class="str">'.entity-result__item'</span>) || btn.closest(<span class="str">'li'</span>) || btn;
+                        card.scrollIntoView({block: <span class="str">"center"</span>, behavior: <span class="str">"smooth"</span>}); 
+                        highlight(card, <span class="str">"#d11124"</span>); 
+                        <span class="kwd">await</span> sleep(<span class="num">1000</span>); 
+
+                        btn.click();
+                        <span class="kwd">await</span> sleep(<span class="num">1000</span>);
+                        highlight(card, <span class="str">"#057642"</span>); 
+                        
+                        <span class="kwd">if</span>(document.querySelector(<span class="str">'h2#ip-fuse-limit-alert__header'</span>)) { 
+                            alert(<span class="str">"Aviso do LinkedIn: Limite Semanal Atingido!"</span>); 
+                            running=<span class="kwd">false</span>; <span class="kwd">break</span>; 
+                        }
+
+                        <span class="cmt">// Enviar 'Sem Nota'</span>
+                        <span class="kwd">const</span> send = Array.from(document.querySelectorAll(<span class="str">'button span.artdeco-button__text'</span>)).find(s => {
+                            <span class="kwd">const</span> t = s.innerText.toLowerCase();
+                            <span class="kwd">return</span> t.includes(<span class="str">'sem nota'</span>) || t.includes(<span class="str">'without'</span>) || t === <span class="str">'enviar'</span> || t === <span class="str">'send'</span>;
+                        });
+
+                        <span class="kwd">if</span>(send) { 
+                            send.closest(<span class="str">'button'</span>).click(); 
+                            <span class="kwd">await</span> sleep(<span class="num">800</span>); 
+                        } <span class="kwd">else</span> { 
+                            <span class="kwd">const</span> c = document.querySelector(<span class="str">'button[aria-label="Dismiss"]'</span>); 
+                            <span class="kwd">if</span>(c) c.click(); 
+                        }
+                        
+                        <span class="kwd">await</span> sleep(<span class="num">500</span>); unhighlight(card); 
+                        sent++; 
+                        log(<span class="str">`✅ Enviados: ${sent}`</span>, <span class="str">"#057642"</span>); 
+                        <span class="kwd">await</span> sleep(DELAY_CONN);
+                    } <span class="kwd">catch</span>(e) {}
+                }
+            } <span class="kwd">else</span> { emptyPages++; }
+
+            <span class="kwd">if</span>(!running || sent >= MAX_TOTAL) <span class="kwd">break</span>;
+
+            <span class="cmt">// --- PAGINAÇÃO (Snippet v12) ---</span>
+            log(<span class="str">"📜 Buscando próxima página..."</span>, <span class="str">"#0a66c2"</span>);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: <span class="str">'smooth'</span> });
+            <span class="kwd">await</span> sleep(<span class="num">2000</span>);
+
+            <span class="kwd">let</span> nextBtn = <span class="kwd">null</span>;
+
+            <span class="cmt">// A: Classe exata</span>
+            <span class="kwd">if</span>(!nextBtn) nextBtn = document.querySelector(<span class="str">'button.artdeco-pagination__button--next'</span>);
+            
+            <span class="cmt">// B: Texto "Avançar" exato (trimado)</span>
+            <span class="kwd">if</span>(!nextBtn) {
+                <span class="kwd">const</span> spans = Array.from(document.querySelectorAll(<span class="str">'span.artdeco-button__text'</span>));
+                <span class="kwd">const</span> match = spans.find(s => {
+                    <span class="kwd">const</span> t = s.innerText.trim().toLowerCase();
+                    <span class="kwd">return</span> t === <span class="str">'avançar'</span> || t === <span class="str">'next'</span>;
+                });
+                <span class="kwd">if</span>(match) nextBtn = match.closest(<span class="str">'button'</span>);
+            }
+
+            <span class="cmt">// C: Aria-Label e IDs</span>
+            <span class="kwd">if</span>(!nextBtn) nextBtn = document.querySelector(<span class="str">'button[aria-label="Avançar"], button[aria-label="Next"]'</span>);
+            <span class="kwd">if</span>(!nextBtn) nextBtn = document.querySelector(<span class="str">'button[id^="ember"].artdeco-pagination__button'</span>);
+
+            <span class="kwd">if</span> (nextBtn && !nextBtn.disabled) {
+                nextBtn.scrollIntoView({block: <span class="str">"center"</span>, behavior: <span class="str">"smooth"</span>});
+                <span class="kwd">await</span> sleep(<span class="num">1000</span>);
+                nextBtn.click();
+                <span class="kwd">await</span> sleep(DELAY_PAGE);
+            } <span class="kwd">else</span> {
+                <span class="cmt">// Fallback: Botões Numéricos</span>
+                <span class="kwd">const</span> pages = document.querySelectorAll(<span class="str">'.artdeco-pagination__indicator--number button'</span>);
+                <span class="kwd">if</span> (pages.length > <span class="num">0</span>) {
+                    log(<span class="str">"⚠️ Tentando paginação numérica..."</span>, <span class="str">"#e7a33e"</span>);
+                    pages[pages.length - <span class="num">1</span>].click();
+                    <span class="kwd">await</span> sleep(DELAY_PAGE);
+                } <span class="kwd">else</span> {
+                    running = <span class="kwd">false</span>;
+                    log(<span class="str">"🏁 Fim das páginas."</span>, <span class="str">"#333"</span>);
+                    alert(<span class="str">"Fim das páginas disponíveis."</span>);
+                }
+            }
+        }
+    } <span class="kwd">catch</span>(e) { 
+        alert(<span class="str">"Erro Crítico: "</span> + e.message); 
+    } <span class="kwd">finally</span> { 
+        setTimeout(() => ui.remove(), <span class="num">8000</span>); 
+    }
+}
+        </code></pre>
+        </div>
+    </div>
+
+    <script>
+        // Gerador do Bookmarklet REAL
+        function automationScript() {
+            (async function () {
+                // --- CÓDIGO MINIFICADO ---
+                const MAX_TOTAL = 150; const DELAY_CONN = 2500; const DELAY_PAGE = 4500; const MAX_EMPTY_PAGES = 100; const ui = document.createElement('div'); ui.style.cssText = "position:fixed;top:10px;right:10px;z-index:999999;background:#0a66c2;color:white;padding:12px 20px;border-radius:24px;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-family:system-ui,sans-serif;font-weight:bold;font-size:14px;cursor:pointer;"; ui.innerText = "🤖 Iniciando Automação..."; document.body.appendChild(ui); const log = (msg, color) => { ui.style.backgroundColor = color || ui.style.backgroundColor; ui.innerText = msg; console.log("[Auto]", msg); }; const sleep = ms => new Promise(r => setTimeout(r, ms)); const highlight = (el, color = "red") => { el.style.border = "3px solid " + color; el.style.boxShadow = "0 0 10px " + color; }; const unhighlight = (el) => { el.style.border = "none"; el.style.boxShadow = "none"; }; if (!window.location.host.includes("linkedin.com")) { alert("Execute este script apenas no LinkedIn!"); ui.remove(); return; } try { log("🚀 Rodando...", "#0a66c2"); await sleep(1000); let sent = 0; let emptyPages = 0; let running = true; ui.onclick = () => { running = false; log("🛑 Parando...", "#d11124"); }; ui.title = "Clique para PARAR"; while (running && sent < MAX_TOTAL) { if (emptyPages >= MAX_EMPTY_PAGES) { alert("Parando: Muitas páginas sem resultados."); break; } window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); await sleep(2000); const btns = Array.from(document.querySelectorAll('button')).filter(b => { const t = (b.innerText || b.getAttribute('aria-label') || "").toLowerCase(); return (t.includes('conectar') || t.includes('connect')) && !b.disabled && !t.includes('seguindo') && !t.includes('message'); }); log(`📄 Página atual: ${btns.length} conexões`, "#e7a33e"); if (btns.length > 0) { emptyPages = 0; for (const btn of btns) { if (!running || sent >= MAX_TOTAL) break; try { const card = btn.closest('.entity-result__item') || btn.closest('li') || btn; card.scrollIntoView({ block: "center", behavior: "smooth" }); highlight(card, "#d11124"); await sleep(1000); btn.click(); await sleep(1000); highlight(card, "#057642"); if (document.querySelector('h2#ip-fuse-limit-alert__header')) { alert("Aviso do LinkedIn: Limite Semanal Atingido!"); running = false; break; } const send = Array.from(document.querySelectorAll('button span.artdeco-button__text')).find(s => { const t = s.innerText.toLowerCase(); return t.includes('sem nota') || t.includes('without') || t === 'enviar' || t === 'send'; }); if (send) { send.closest('button').click(); await sleep(800); } else { const c = document.querySelector('button[aria-label="Dismiss"]'); if (c) c.click(); } await sleep(500); unhighlight(card); sent++; log(`✅ Enviados: ${sent}`, "#057642"); await sleep(DELAY_CONN); } catch (e) { } } } else { emptyPages++; } if (!running || sent >= MAX_TOTAL) break; log("📜 Buscando próxima página...", "#0a66c2"); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); await sleep(2000); let nextBtn = null; if (!nextBtn) nextBtn = document.querySelector('button.artdeco-pagination__button--next'); if (!nextBtn) { const spans = Array.from(document.querySelectorAll('span.artdeco-button__text')); const match = spans.find(s => { const t = s.innerText.trim().toLowerCase(); return t === 'avançar' || t === 'next'; }); if (match) nextBtn = match.closest('button'); } if (!nextBtn) nextBtn = document.querySelector('button[aria-label="Avançar"], button[aria-label="Next"]'); if (!nextBtn) nextBtn = document.querySelector('button[id^="ember"].artdeco-pagination__button'); if (nextBtn && !nextBtn.disabled) { nextBtn.scrollIntoView({ block: "center", behavior: "smooth" }); await sleep(1000); nextBtn.click(); await sleep(DELAY_PAGE); } else { const pages = document.querySelectorAll('.artdeco-pagination__indicator--number button'); if (pages.length > 0) { log("⚠️ Tentando paginação numérica...", "#e7a33e"); pages[pages.length - 1].click(); await sleep(DELAY_PAGE); } else { running = false; log("🏁 Fim das páginas.", "#333"); alert("Fim das páginas disponíveis."); } } } } catch (e) { alert("Erro Crítico: " + e.message); } finally { setTimeout(() => ui.remove(), 8000); }
+            })();
+        }
+
+        let code = automationScript.toString();
+        code = code.substring(code.indexOf("{") + 1, code.lastIndexOf("}"));
+        const bookmarkletURI = "javascript:(function(){" + encodeURIComponent(code) + "})()";
+        document.getElementById('bookmarkletLink').href = bookmarkletURI;
+    </script>
+
+</body>
+
+</html>
